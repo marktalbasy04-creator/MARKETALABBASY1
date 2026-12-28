@@ -19,6 +19,7 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.RECEIVE_SMS), 41)
         }
     }
+    override fun onResume() { super.onResume(); if (::status.isInitialized) status.text = "تم رصد ${prefs.getInt("candidate_count", 0)} رسالة مرشحة على هذا الهاتف. لم يتم ربط المزامنة بعد." }
     private fun showScreen() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setPadding(28, 36, 28, 24)
