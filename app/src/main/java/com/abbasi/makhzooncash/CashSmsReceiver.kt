@@ -14,8 +14,7 @@ class CashSmsReceiver : BroadcastReceiver() {
         val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent)
         messages.forEach { sms ->
             val body = sms.messageBody ?: return@forEach
-            // Keep no raw SMS content. Until Vodafone's exact sender/template is verified,
-            // only count candidate transaction notices locally for testing.
+            // Do not persist or upload raw SMS. Sender/template validation is still pending.
             val looksLikeCash = body.contains("فودافون كاش", true) ||
                 body.contains("Vodafone Cash", true) ||
                 body.contains("تم تحويل", true) || body.contains("استلمت", true)
